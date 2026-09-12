@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Discipline · Blackout Rugby University</title><meta name="description" content="What the discipline skill costs you in penalties and wins you in turnovers in Blackout Rugby Classic, measured on 135,150 full games."><style>/* Blackout Rugby University house style.
+<title>Blackout Rugby University</title><meta name="description" content="What the discipline skill costs you in penalties and wins you in turnovers in Blackout Rugby Classic, measured on 135,150 full games."><link rel="canonical" href="https://br-university.xyz/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="mask-icon" href="/safari-pinned-tab.svg" color="#4D5816"><link rel="shortcut icon" href="/favicon.ico"><meta name="theme-color" content="#4D5816"><style>/* Blackout Rugby University house style.
    After the Blackout Rugby Classic game pages (palette and fonts), modernised.
    Inlined into every page at build time by theme/__init__.py, so it stays one request on GitHub Pages. */
 
@@ -146,7 +146,7 @@ footer{color:#8a9070;font-size:var(--fs-small);padding:26px 28px 0;margin:0 auto
 }
 </style></head><body>
 <header><div class="in">
-<div class="brand"><a href="index.html">Blackout Rugby <em>University</em></a></div>
+<div class="brand"><a href="/">Blackout Rugby <em>University</em></a></div>
 <p>Answers for Blackout Rugby managers, built from data instead of forum lore. Each study on <a href="https://www.blackoutrugby.com/" target="_blank" rel="noopener">Blackout Rugby Classic</a> takes a single question about how the game actually works, settles it with real data, and publishes the tables behind the answer.</p>
 </div></header>
 <nav><div class="in"><a class="on" href="index.html">Discipline</a></div></nav>
@@ -190,6 +190,9 @@ FORMULA: turnovers ÷ (turnovers + penalties)">?</button></th><th>Rebellious</th
 
 </main>
 <div id="tip" role="tooltip"></div><script>
+// /index.html and / serve the same page; keep the tidy one in the address bar.
+(function(){try{var p=location.pathname;if(p.slice(-11)==='/index.html'){history.replaceState(null,'',p.slice(0,-10)+location.search+location.hash);}}catch(e){}})();
+
 (function(){
   var tip=document.getElementById('tip'),cur=null;
   function show(q){

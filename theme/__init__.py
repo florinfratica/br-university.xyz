@@ -21,6 +21,15 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SITE = os.path.dirname(HERE)
 
 BRAND = ("Blackout Rugby", "University")
+TITLE = "Blackout Rugby University"  # the browser tab title, the same on every page
+SITE_URL = "https://br-university.xyz"
+ICONS = ('<link rel="icon" href="/favicon.svg" type="image/svg+xml">'
+         '<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">'
+         '<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">'
+         '<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">'
+         '<link rel="mask-icon" href="/safari-pinned-tab.svg" color="#4D5816">'
+         '<link rel="shortcut icon" href="/favicon.ico">'
+         '<meta name="theme-color" content="#4D5816">')
 INTRO = ('Answers for Blackout Rugby managers, built from data instead of forum lore. Each study on '
          '<a href="https://www.blackoutrugby.com/" target="_blank" rel="noopener">Blackout Rugby Classic</a> '
          'takes a single question about how the game actually works, settles it with real data, and publishes the '
@@ -28,6 +37,11 @@ INTRO = ('Answers for Blackout Rugby managers, built from data instead of forum 
 # No footer for now; pass footer="..." to page() to bring one back.
 FOOTER = ""
 
+
+TIDY_URL = """
+// /index.html and / serve the same page; keep the tidy one in the address bar.
+(function(){try{var p=location.pathname;if(p.slice(-11)==='/index.html'){history.replaceState(null,'',p.slice(0,-10)+location.search+location.hash);}}catch(e){}})();
+"""
 
 TIP_JS = """
 (function(){
@@ -60,13 +74,14 @@ def css():
 
 
 # ---------------------------------------------------------------- page furniture
-def page(title, body, nav=(), brand=BRAND, intro=INTRO, footer=FOOTER, description=None, home="index.html"):
+def page(body, title=TITLE, nav=(), brand=BRAND, intro=INTRO, footer=FOOTER, description=None, home="/", path="/"):
     """A complete document: masthead, nav, the body you pass, footer."""
     navhtml = "".join(f'<a class="on" href="{esc(href)}">{esc(label)}</a>' if on else f'<a href="{esc(href)}">{esc(label)}</a>'
                       for label, href, on in nav)
     meta = f'<meta name="description" content="{html.escape(description, quote=True)}">' if description else ""
+    meta += f'<link rel="canonical" href="{SITE_URL}{path}">"'.rstrip('"')
     return f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{esc(title)}</title>{meta}<style>{css()}</style></head><body>
+<title>{esc(title)}</title>{meta}{ICONS}<style>{css()}</style></head><body>
 <header><div class="in">
 <div class="brand"><a href="{esc(home)}">{esc(brand[0])} <em>{esc(brand[1])}</em></a></div>
 <p>{intro}</p>
@@ -76,7 +91,7 @@ def page(title, body, nav=(), brand=BRAND, intro=INTRO, footer=FOOTER, descripti
 {body}
 </main>{f"""
 <footer>{footer}</footer>""" if footer else ""}
-<div id="tip" role="tooltip"></div><script>{TIP_JS}</script>
+<div id="tip" role="tooltip"></div><script>{TIDY_URL}{TIP_JS}</script>
 </body></html>"""
 
 

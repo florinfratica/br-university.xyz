@@ -4,13 +4,13 @@ Studies of how [Blackout Rugby Classic](https://www.blackoutrugby.com/) actually
 management game. Each study takes one question about the game's mechanics, answers it on real match data
 pulled from the game's public API, and publishes the tables behind the answer.
 
-**Read them: https://florinfratica.github.io/blackout-rugby-university/**
+**Read them: https://br-university.xyz**
 
 ## Studies
 
 | | Question | Data |
 |---|---|---|
-| [Discipline](https://florinfratica.github.io/blackout-rugby-university/) | What does the discipline skill cost you in penalties, and what does it win you in turnovers? | 135,150 player performances across 5,697 season 61 league matches |
+| [Discipline](https://br-university.xyz) | What does the discipline skill cost you in penalties, and what does it win you in turnovers? | 135,150 player performances across 5,697 season 61 league matches |
 
 ## How it works
 

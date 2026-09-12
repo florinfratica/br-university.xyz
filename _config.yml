@@ -1,0 +1,8 @@
+# GitHub Pages builds this repo with Jekyll. The pages are pre-rendered HTML, so Jekyll only has to copy
+# them; these entries keep the build sources out of the published site.
+exclude:
+  - theme
+  - README.md
+  - NOTES.md
+  - FEEDBACK.md
+  - _config.yml

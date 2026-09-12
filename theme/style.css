@@ -1,0 +1,145 @@
+/* Blackout Rugby University house style.
+   After the Blackout Rugby Classic game pages (palette and fonts), modernised.
+   Inlined into every page at build time by theme/__init__.py, so it stays one request on GitHub Pages. */
+
+@import url('https://fonts.googleapis.com/css2?family=Contrail+One&family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap');
+
+:root{
+  --green:#75A000; --green-light:#91C601; --green-dark:#4D5816; --green-mid:#6A852E;
+  --tint:#ECEEEA; --tint-on:#CEEF89; --band:#D5EF98; --yellow:#FDE500; --orange:#ff8b36; --red:#cd3719;
+  --ink:#333333; --mute:#666666; --faint:#999999; --line:#e3e5e0; --paper:#ffffff;
+  --ground:#16180f; --ground-2:#2a2f1c; --ground-3:#22260f;
+  --title:'Contrail One',"Helvetica Neue",Helvetica,Arial,sans-serif;
+  --body:'Open Sans',"Helvetica Neue",Helvetica,Arial,sans-serif;
+  --col:1240px;
+  /* Type scale: five steps, no in-between sizes. micro/tiny are for uppercase or numeric chrome only. */
+  --fs-micro:11px; --fs-tiny:12px; --fs-small:14px; --fs-base:16px; --fs-lede:17px;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ground);font-family:var(--body);font-size:var(--fs-base);line-height:1.5;color:var(--ink);
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+main{max-width:var(--col);margin:0 auto;padding:0 0 64px}
+.in{max-width:var(--col);margin:0 auto;padding:0 28px}
+
+/* Masthead -------------------------------------------------------- */
+header{background:linear-gradient(155deg,var(--ground-2) 0%,var(--ground) 70%);color:#fff;
+  border-bottom:4px solid var(--green-light)}
+header .in{padding-top:30px;padding-bottom:24px}
+.brand{font-family:var(--title);letter-spacing:-.035em;font-size:38px;line-height:1.02;margin:0}
+.brand a{display:inline-block;color:#fff;text-decoration:none;text-shadow:0 2px 4px rgba(0,0,0,.4);
+  transition:filter .15s ease}
+.brand em{font-style:normal;color:var(--green-light)}
+.brand a:hover{filter:brightness(1.25)}
+header p{margin:10px 0 0;max-width:800px;color:#b6bea3;font-size:var(--fs-small);line-height:1.55}
+nav{background:var(--ground-3)}
+nav .in{display:flex;flex-wrap:wrap;gap:6px}
+nav a{display:inline-block;padding:11px 16px;color:#c9d3ab;text-decoration:none;font-weight:600;font-size:var(--fs-small);
+  border-bottom:3px solid transparent}
+nav a:hover{color:#fff;background:rgba(145,198,1,.14)}
+nav a.on{color:#fff;border-bottom-color:var(--green-light);background:rgba(145,198,1,.1)}
+
+/* Hero: the study's own title block ------------------------------ */
+.studyhead{border-top:4px solid var(--green-light)}
+.studyhead .body{padding:22px}
+.kicker{font-size:var(--fs-micro);letter-spacing:.18em;text-transform:uppercase;color:var(--green-mid);font-weight:700}
+h1{font-family:var(--title);letter-spacing:-.03em;font-size:34px;line-height:1.06;margin:7px 0 10px;color:#222}
+.lede{margin:0;font-size:var(--fs-lede);line-height:1.45;color:#444;max-width:800px}
+
+/* Cards ----------------------------------------------------------- */
+section{background:var(--paper);margin:22px 28px 0;border-radius:10px;box-shadow:0 1px 3px rgba(0,0,0,.35);overflow:hidden}
+section > .head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;padding:16px 22px;
+  background:linear-gradient(180deg,#fbfcf8,#f1f3ec);border-bottom:1px solid var(--line)}
+h2{font-family:var(--title);letter-spacing:-.03em;font-size:22px;line-height:1.15;margin:0;color:#222}
+.head .hint{color:var(--mute);font-size:var(--fs-small);line-height:1.2}
+.body{padding:18px 22px 22px}
+.body > p:first-child{margin-top:0}
+.body > :last-child{margin-bottom:0}
+ul{margin:0;padding-left:20px}
+li{margin-bottom:7px}
+li:last-child{margin-bottom:0}
+b,strong{font-weight:700;color:#222}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:var(--fs-small);background:var(--tint);
+  padding:1px 5px;border-radius:3px;color:#4a5a1e}
+
+/* Links: as in the Tailwind docs, text colour, faint rule underneath that firms up on hover */
+a{color:var(--green-mid)}
+.body a,.note a,.lede a,.legend a,header p a,footer a{
+  font-weight:inherit;
+  text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px;
+  text-decoration-color:rgba(117,160,0,.45);
+  transition:text-decoration-color .15s linear,color .15s linear}
+.body a,.lede a{color:#222}
+.note a,.legend a{color:var(--ink)}
+.body a:hover,.note a:hover,.lede a:hover,.legend a:hover{text-decoration-color:var(--green)}
+header p a{color:#e6ecd8;text-decoration-color:rgba(145,198,1,.5)}
+header p a:hover{color:#fff;text-decoration-color:var(--green-light)}
+footer a{color:#b4bf8c;text-decoration-color:rgba(145,198,1,.4)}
+footer a:hover{color:#dfe7cb;text-decoration-color:var(--green-light)}
+@media (prefers-reduced-motion:reduce){.body a,.note a,.lede a,.legend a,header p a,footer a{transition:none}}
+
+/* Tiles ----------------------------------------------------------- */
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;padding:18px 22px}
+.tile{background:var(--tint);border-left:4px solid var(--green-light);border-radius:6px;padding:12px 14px}
+.tile .v{font-family:var(--title);font-size:26px;line-height:1;color:var(--green-dark);letter-spacing:-.02em}
+.tile .l{font-size:var(--fs-small);color:var(--mute);margin-top:5px;line-height:1.4}
+
+/* Tables ---------------------------------------------------------- */
+.wrap{overflow:auto;max-height:82vh;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.wrap.tall{max-height:none}
+table{border-collapse:separate;border-spacing:0;width:100%;font-size:var(--fs-small);font-variant-numeric:tabular-nums}
+thead th{position:sticky;top:0;z-index:3;background:var(--green-mid);color:#fff;font-weight:600;font-size:var(--fs-tiny);
+  letter-spacing:.02em;padding:8px 9px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--green-dark)}
+thead tr.bands th{top:0;height:32px;background:var(--green-dark);font-size:var(--fs-micro);letter-spacing:.09em;
+  text-transform:uppercase;text-align:center;border-right:1px solid rgba(255,255,255,.22)}
+thead tr.banded th{top:32px}
+th.l,td.l{text-align:left}
+thead th.stick{left:0;z-index:5;background:var(--green-dark)}
+td{padding:6px 9px;text-align:right;white-space:nowrap;border-bottom:1px solid #f0f2ec;color:#2c2c2c}
+td.l{position:sticky;left:0;background:var(--paper);font-weight:600;z-index:2;border-right:1px solid var(--line);
+  box-shadow:1px 0 0 var(--line)}
+tbody tr:nth-child(even) td{background:#fafbf7}
+tbody tr:nth-child(even) td.l{background:#fafbf7}
+tbody tr:hover td{box-shadow:inset 0 1px 0 var(--green-mid),inset 0 -1px 0 var(--green-mid)}
+tbody tr:hover td.l{background:var(--tint-on);
+  box-shadow:1px 0 0 var(--line),inset 0 1px 0 var(--green-mid),inset 0 -1px 0 var(--green-mid)}
+tr.sep td{border-top:2px solid var(--green-mid)}
+tr.grouphead td{background:var(--band)!important;font-family:var(--title);letter-spacing:-.02em;font-size:var(--fs-small);
+  color:var(--green-dark);text-align:left;padding:6px 9px}
+td.n{color:var(--faint);font-weight:400;font-size:var(--fs-tiny)}
+.sub{color:var(--faint);font-size:var(--fs-tiny);font-weight:400}
+.thin{color:var(--faint)!important;font-style:italic}
+.bar{position:relative;isolation:isolate}
+.bar > i{position:absolute;left:0;top:3px;bottom:3px;background:rgba(145,198,1,.3);border-radius:2px;z-index:-1}
+
+/* Tooltips: a small ? that explains a column. The bubble is fixed-position and lives at the end of
+   the document, so it is never clipped by a table's scroll container. */
+.q{display:inline-flex;align-items:center;justify-content:center;width:14px;height:14px;margin-left:4px;
+  padding:0;border:0;border-radius:50%;vertical-align:1px;cursor:help;font:inherit;font-size:10px;font-weight:700;
+  line-height:1;background:rgba(255,255,255,.22);color:inherit;transition:background .15s ease}
+.q:hover,.q:focus-visible{background:rgba(255,255,255,.45)}
+.body .q,.note .q,.lede .q{background:var(--tint);color:var(--mute)}
+.body .q:hover,.note .q:hover{background:var(--band);color:var(--green-dark)}
+#tip{position:fixed;z-index:50;left:0;top:0;max-width:270px;padding:8px 10px;border-radius:6px;
+  background:#1d2113;color:#eef1e4;font-size:var(--fs-tiny);line-height:1.45;font-weight:400;text-align:left;
+  white-space:pre-line;box-shadow:0 4px 14px rgba(0,0,0,.35);pointer-events:none;opacity:0;visibility:hidden;
+  transition:opacity .12s ease}
+#tip.on{opacity:1;visibility:visible}
+@media (prefers-reduced-motion:reduce){#tip{transition:none}}
+
+/* Captions -------------------------------------------------------- */
+.note{color:var(--mute);font-size:var(--fs-small);line-height:1.6;padding:12px 22px 0;margin:0}
+.legend{display:flex;gap:14px;align-items:center;flex-wrap:wrap;padding:12px 22px 0;font-size:var(--fs-small);color:var(--mute)}
+/* whatever a card ends on, it keeps its bottom gutter */
+section > :last-child{padding-bottom:20px}
+section > .wrap:last-child{padding-bottom:0}
+.sw{display:inline-block;width:26px;height:12px;border-radius:2px;vertical-align:-2px;margin-right:5px;
+  border:1px solid rgba(0,0,0,.08)}
+footer{color:#8a9070;font-size:var(--fs-small);padding:26px 28px 0;margin:0 auto;max-width:var(--col)}
+
+@media (max-width:720px){
+  h1{font-size:28px}
+  .brand{font-size:30px}
+  .in{padding-left:16px;padding-right:16px}
+  section{margin-left:10px;margin-right:10px}
+  .body,.tiles,.note,.legend{padding-left:14px;padding-right:14px}
+}

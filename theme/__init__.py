@@ -308,7 +308,8 @@ def charts(panels):
 
 # ---------------------------------------------------------------- output
 def write(name, html_text):
-    """Write a page into the site root and report where it went."""
+    """Write a page into the site (name may include a folder, e.g. studies/experience.html) and report where it went."""
     out = os.path.join(SITE, name)
+    os.makedirs(os.path.dirname(out), exist_ok=True)
     open(out, "w").write(html_text)
     return out

@@ -7,14 +7,14 @@
 var MENU = [
   ['Studies', [
     ['Match engine', [
-      ['Discipline', '/', 'What each level costs in penalties and wins in turnovers']
+      ['Discipline', '/studies/discipline.html', 'What each level costs in penalties and wins in turnovers']
     ]],
     ['Players', [
-      ['Experience', '/experience.html', 'What each match is worth, how many matches a pop costs and where a player starts']
+      ['Experience', '/studies/experience.html', 'What each match is worth, how many matches a pop costs and where a player starts']
     ]]
   ]],
   ['Calculators', [
-    ['Experience calculator', '/experience-calculator.html', "A player's experience subskill, his next pop and where the coming seasons take him"]
+    ['Experience calculator', '/calculators/experience.html', "A player's experience subskill, his next pop and where the coming seasons take him"]
   ]]
 ];
 

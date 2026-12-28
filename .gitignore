@@ -5,3 +5,14 @@ __pycache__/
 # internal
 NOTES.md
 FEEDBACK.md
+forum-post.txt
+forum-topic.txt
+forum-reply-tactics.txt
+forum-reply-tactics-short.txt
+forum-reply-firo.txt
+
+# scouting reports: internal, never published
+scout/
+
+# drafts, reviews and unpublished pages: local only (the repository is public)
+drafts/

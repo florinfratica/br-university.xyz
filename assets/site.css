@@ -1,0 +1,281 @@
+/* Blackout Rugby University house style.
+   After the Blackout Rugby Classic game pages (palette and fonts), modernised.
+   Linked from every page as /assets/site.css, so a style change needs no rebuild. */
+
+@import url('https://fonts.googleapis.com/css2?family=Contrail+One&family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap');
+
+:root{
+  --green:#75A000; --green-light:#91C601; --green-dark:#4D5816; --green-mid:#6A852E;
+  --tint:#ECEEEA; --tint-on:#CEEF89; --band:#D5EF98; --yellow:#FDE500; --orange:#ff8b36; --red:#cd3719;
+  --ink:#333333; --mute:#666666; --faint:#999999; --line:#e3e5e0; --paper:#ffffff;
+  --ground:#16180f; --ground-2:#2a2f1c; --ground-3:#22260f;
+  --title:'Contrail One',"Helvetica Neue",Helvetica,Arial,sans-serif;
+  --body:'Open Sans',"Helvetica Neue",Helvetica,Arial,sans-serif;
+  --col:1240px;
+  /* Type scale: five steps, no in-between sizes. micro/tiny are for uppercase or numeric chrome only. */
+  --fs-micro:11px; --fs-tiny:12px; --fs-small:14px; --fs-base:16px; --fs-lede:17px;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ground);font-family:var(--body);font-size:var(--fs-base);line-height:1.5;color:var(--ink);
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+main{max-width:var(--col);margin:0 auto;padding:0 0 64px}
+.in{max-width:var(--col);margin:0 auto;padding:0 28px}
+
+/* Masthead -------------------------------------------------------- */
+header{background:linear-gradient(155deg,var(--ground-2) 0%,var(--ground) 70%);color:#fff;
+  border-bottom:4px solid var(--green-light)}
+header .in{padding-top:30px;padding-bottom:24px}
+.brand{font-family:var(--title);letter-spacing:-.035em;font-size:38px;line-height:1.02;margin:0}
+.brand a{display:inline-block;color:#fff;text-decoration:none;text-shadow:0 2px 4px rgba(0,0,0,.4);
+  transition:filter .15s ease}
+.brand em{font-style:normal;color:var(--green-light)}
+.brand a:hover{filter:brightness(1.25)}
+header p{margin:10px 0 0;max-width:800px;color:#b6bea3;font-size:var(--fs-small);line-height:1.55}
+/* Site menu: dropdowns drawn by /assets/site.js. Hover or click opens one at a time; square and borderless. Each panel is
+   a one-line list on the left and a preview of the pointed-at page on the right; current and hovered share one state. */
+nav{background:var(--ground-3)}
+nav .in{display:flex;gap:2px;height:50px}
+nav a{text-decoration:none}
+.dd{position:relative;height:100%}
+.ddb{display:flex;align-items:center;gap:8px;height:100%;padding:0 16px;color:#c9d3ab;background:none;border:0;cursor:pointer;
+  font-family:var(--body);font-size:var(--fs-small);font-weight:600}
+.ddb:hover,.dd.open .ddb{color:#fff}
+.ddb.on{color:#fff;box-shadow:inset 0 -3px 0 var(--green-light)}
+.chev{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;
+  opacity:.8;transition:transform .15s ease-out}
+.dd.open .chev{transform:rotate(180deg)}
+.ddm{position:absolute;left:0;top:100%;z-index:30;display:flex;width:600px;background:#2d331e;box-shadow:0 18px 36px rgba(0,0,0,.45);
+  opacity:0;visibility:hidden;transform:translateY(-4px);transition:opacity .12s ease-in,transform .12s ease-in,visibility 0s linear .12s}
+.dd.open .ddm{opacity:1;visibility:visible;transform:none;transition:opacity .16s ease-out,transform .16s ease-out,visibility 0s}
+/* the panel keeps its own layer, so opening and closing it never repaints just a strip of the page beneath: the header
+   ends on a fractional pixel, and a partial repaint drew that strip of the hero's green line thicker than the rest */
+.ddm{will-change:transform,opacity}
+/* the list: one line per page, optional group headings, scrolls only when the screen is too short */
+.ddl{width:250px;max-height:calc(100vh - 230px);overflow:auto;padding-bottom:6px;
+  scrollbar-width:thin;scrollbar-color:rgba(145,198,1,.28) transparent}
+.ddl::-webkit-scrollbar{width:8px}
+.ddl::-webkit-scrollbar-track{background:transparent}
+.ddl::-webkit-scrollbar-thumb{background:rgba(145,198,1,.28);border:2px solid #2d331e}
+.ddl::-webkit-scrollbar-thumb:hover{background:rgba(145,198,1,.5)}
+.ddl a{display:block;padding:7px 16px;color:#e4ebd0;font-size:var(--fs-small);font-weight:600}
+.ddl a:hover,.ddl a.on,.ddl a.hl{background:rgba(145,198,1,.13);color:#fff}
+.ddg{padding:12px 16px 4px;color:#7f8a62;font-size:var(--fs-micro);font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+/* the preview: title and description of whatever the pointer or focus is on. It keeps room for a one-line title and a
+   two-line description even while empty, so the panel does not grow when the first item is pointed at */
+.ddp{flex:1;padding:18px 20px;background:#252a18}
+.ddp b{display:block;min-height:1.1em;font-family:var(--title);font-size:22px;font-weight:400;letter-spacing:-.02em;color:#fff;line-height:1.1}
+.ddp span{display:block;min-height:3em;margin-top:8px;color:#a1ab88;font-size:var(--fs-small);line-height:1.5}
+.ddb:focus-visible,.ddm a:focus-visible{outline:2px solid var(--green-light);outline-offset:-2px}
+@media (prefers-reduced-motion:reduce){.ddm,.dd.open .ddm,.chev{transition:none}}
+
+/* Hero: the study's own title block ------------------------------ */
+.studyhead{border-top:4px solid var(--green-light)}
+.studyhead .body{padding:22px}
+.kicker{font-size:var(--fs-micro);letter-spacing:.18em;text-transform:uppercase;color:var(--green-mid);font-weight:700}
+h1{font-family:var(--title);letter-spacing:-.03em;font-size:34px;line-height:1.06;margin:7px 0 10px;color:#222}
+.lede{margin:0;font-size:var(--fs-lede);line-height:1.45;color:#444;max-width:800px}
+
+/* Cards ----------------------------------------------------------- */
+section{background:var(--paper);margin:22px 28px 0;border-radius:10px;box-shadow:0 1px 3px rgba(0,0,0,.35);overflow:hidden}
+section > .head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;padding:16px 22px;
+  background:linear-gradient(180deg,#fbfcf8,#f1f3ec);border-bottom:1px solid var(--line)}
+h2{font-family:var(--title);letter-spacing:-.03em;font-size:22px;line-height:1.15;margin:0;color:#222}
+.head .hint{color:var(--mute);font-size:var(--fs-small);line-height:1.2}
+.body{padding:18px 22px 22px}
+.body > p:first-child{margin-top:0}
+.body > :last-child{margin-bottom:0}
+ul{margin:0;padding-left:20px}
+li{margin-bottom:7px}
+li:last-child{margin-bottom:0}
+b,strong{font-weight:700;color:#222}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:var(--fs-small);background:var(--tint);
+  padding:1px 5px;border-radius:3px;color:#4a5a1e}
+
+/* Links: as in the Tailwind docs, text colour, faint rule underneath that firms up on hover */
+a{color:var(--green-mid)}
+.body a,.note a,.lede a,.legend a,header p a,footer a{
+  font-weight:inherit;
+  text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px;
+  text-decoration-color:rgba(117,160,0,.45);
+  transition:text-decoration-color .15s linear,color .15s linear}
+.body a,.lede a{color:#222}
+.note a,.legend a{color:var(--ink)}
+.body a:hover,.note a:hover,.lede a:hover,.legend a:hover{text-decoration-color:var(--green)}
+header p a{color:#e6ecd8;text-decoration-color:rgba(145,198,1,.5)}
+header p a:hover{color:#fff;text-decoration-color:var(--green-light)}
+footer a{color:#b4bf8c;text-decoration-color:rgba(145,198,1,.4)}
+footer a:hover{color:#dfe7cb;text-decoration-color:var(--green-light)}
+@media (prefers-reduced-motion:reduce){.body a,.note a,.lede a,.legend a,header p a,footer a{transition:none}}
+
+/* Tiles ----------------------------------------------------------- */
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;padding:18px 22px}
+.tile{background:var(--tint);border-left:4px solid var(--green-light);border-radius:6px;padding:12px 14px}
+.tile .v{font-family:var(--title);font-size:26px;line-height:1;color:var(--green-dark);letter-spacing:-.02em}
+.tile .l{font-size:var(--fs-small);color:var(--mute);margin-top:5px;line-height:1.4}
+
+/* Tables ---------------------------------------------------------- */
+.wrap{overflow:auto;max-height:82vh;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.wrap.tall{max-height:none}
+table{border-collapse:separate;border-spacing:0;width:100%;font-size:var(--fs-small);font-variant-numeric:tabular-nums}
+thead th{position:sticky;top:0;z-index:3;background:var(--green-mid);color:#fff;font-weight:600;font-size:var(--fs-tiny);
+  letter-spacing:.02em;padding:8px 9px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--green-dark)}
+thead tr.bands th{top:0;height:32px;background:var(--green-dark);font-size:var(--fs-micro);letter-spacing:.09em;
+  text-transform:uppercase;text-align:center;border-right:1px solid rgba(255,255,255,.22)}
+thead tr.banded th{top:32px}
+th.l,td.l{text-align:left}
+thead th.stick{left:0;z-index:5;background:var(--green-dark)}
+td{padding:6px 9px;text-align:right;white-space:nowrap;border-bottom:1px solid #f0f2ec;color:#2c2c2c}
+td.l{position:sticky;left:0;background:var(--paper);font-weight:600;z-index:2;border-right:1px solid var(--line);
+  box-shadow:1px 0 0 var(--line)}
+tbody tr:nth-child(even) td{background:#fafbf7}
+tbody tr:nth-child(even) td.l{background:#fafbf7}
+tbody tr:hover td{box-shadow:inset 0 1px 0 var(--green-mid),inset 0 -1px 0 var(--green-mid)}
+tbody tr:hover td.l{background:var(--tint-on);
+  box-shadow:1px 0 0 var(--line),inset 0 1px 0 var(--green-mid),inset 0 -1px 0 var(--green-mid)}
+tr.sep td{border-top:2px solid var(--green-mid)}
+tr.subhead td{background:#f4f6ef!important;color:var(--mute);font-size:var(--fs-micro);letter-spacing:.1em;
+  text-transform:uppercase;font-weight:700;padding:4px 9px;text-align:left}
+tr.grouphead td{background:var(--band)!important;font-family:var(--title);letter-spacing:-.02em;font-size:var(--fs-small);
+  color:var(--green-dark);text-align:left;padding:6px 9px}
+td.n{color:var(--faint);font-weight:400;font-size:var(--fs-tiny)}
+.sub{color:var(--faint);font-size:var(--fs-tiny);font-weight:400}
+.thin{color:var(--faint)!important;font-style:italic}
+.bar{position:relative;isolation:isolate}
+.bar > i{position:absolute;left:0;top:3px;bottom:3px;background:rgba(145,198,1,.3);border-radius:2px;z-index:-1}
+
+/* Tooltips: a small ? that explains a column. The bubble is fixed-position and lives at the end of
+   the document, so it is never clipped by a table's scroll container. */
+button.q{display:inline-flex;align-items:center;justify-content:center;width:14px;height:14px;margin-left:4px;
+  padding:0;border:0;border-radius:50%;vertical-align:1px;cursor:help;font:inherit;font-size:10px;font-weight:700;
+  line-height:1;background:rgba(255,255,255,.22);color:inherit;transition:background .15s ease}
+button.q:hover,button.q:focus-visible{background:rgba(255,255,255,.45)}
+.body button.q,.note button.q,.lede button.q,td button.q{background:var(--tint);color:var(--mute)}
+.body button.q:hover,.note button.q:hover,td button.q:hover,td button.q:focus-visible{background:var(--band);color:var(--green-dark)}
+#tip{position:fixed;z-index:50;left:0;top:0;max-width:270px;padding:8px 10px;border-radius:6px;
+  background:#1d2113;color:#eef1e4;font-size:var(--fs-tiny);line-height:1.45;font-weight:400;text-align:left;
+  white-space:pre-line;box-shadow:0 4px 14px rgba(0,0,0,.35);pointer-events:none;opacity:0;visibility:hidden;
+  transition:opacity .12s ease}
+#tip.on{opacity:1;visibility:visible}
+@media (prefers-reduced-motion:reduce){#tip{transition:none}}
+
+
+/* Charts: inline SVG panels, laid out as small multiples ----------- */
+.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:14px;padding:18px 22px}
+.chart{margin:0;background:#fcfdfa;border:1px solid var(--line);border-radius:8px;padding:10px 10px 4px}
+.charthead{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;padding:2px 4px 4px;font-size:var(--fs-small);color:#222}
+.charthead span{color:var(--mute);font-size:var(--fs-tiny)}
+.chart svg{display:block;width:100%;height:auto}
+.chart .grid{stroke:#e9ece3;stroke-width:1}
+.chart .axis{stroke:#c8cdbf;stroke-width:1}
+.chart .tick{fill:var(--faint);font-size:12px;font-family:var(--body);font-variant-numeric:tabular-nums}
+.chart .axlab{fill:var(--mute);font-size:13px;font-family:var(--body)}
+.chart .med{stroke:var(--green);stroke-width:1;stroke-dasharray:3 3;opacity:.65}
+.chart .medlab{fill:var(--green-mid);font-size:11px;font-family:var(--body)}
+.chart .dot{fill:rgba(106,133,46,.40)}
+.chart .dot.good{fill:#5b7f00;stroke:#fcfdfa;stroke-width:2}
+.chart .dot.bad{fill:#cd3719;stroke:#fcfdfa;stroke-width:2}
+.chart circle.q{cursor:help}
+.chart circle.q:hover,.chart circle.q:focus{stroke:#1d2113;stroke-width:2;outline:none}
+.chart .lead{stroke:#b9c0ab;stroke-width:1}
+.chart .tag{font-size:12px;font-weight:700;font-family:var(--body);paint-order:stroke;stroke:#fcfdfa;stroke-width:3px}
+.chart .tag.good{fill:#46660a}
+.chart .tag.bad{fill:#a72c14}
+@media (max-width:720px){.charts{padding-left:14px;padding-right:14px}}
+
+.rank{display:inline-block;min-width:17px;padding:0 4px;margin-right:5px;border-radius:3px;text-align:center;
+  font-size:var(--fs-micro);font-weight:700;color:#fff;vertical-align:1px}
+.rank.good{background:#5b7f00}
+.rank.bad{background:#cd3719}
+
+/* Captions -------------------------------------------------------- */
+.note{color:var(--mute);font-size:var(--fs-small);line-height:1.6;padding:12px 22px 0;margin:0;text-wrap:pretty}
+/* a note followed directly by a table: the same gap as body text before a table (.body's bottom padding) */
+.note:has(+ .wrap){padding-bottom:22px}
+.legend{display:flex;gap:14px;align-items:center;flex-wrap:wrap;padding:12px 22px 0;font-size:var(--fs-small);color:var(--mute)}
+/* whatever a card ends on, it keeps its bottom gutter */
+section > :last-child{padding-bottom:20px}
+section > .wrap:last-child{padding-bottom:0}
+.sw{display:inline-block;width:26px;height:12px;border-radius:2px;vertical-align:-2px;margin-right:5px;
+  border:1px solid rgba(0,0,0,.08)}
+footer{color:#8a9070;font-size:var(--fs-small);padding:26px 28px 0;margin:0 auto;max-width:var(--col)}
+
+@media (max-width:720px){
+  h1{font-size:28px}
+  .brand{font-size:30px}
+  .in{padding-left:16px;padding-right:16px}
+  section{margin-left:10px;margin-right:10px}
+  .body,.tiles,.note,.legend{padding-left:14px;padding-right:14px}
+}
+
+/* Calculators ----------------------------------------------------- */
+/* A calculator is one section.calc: segmented tabs (.seg), one .mode per tab with a .form beside its .out result, or a full
+   .plan table. Everything is scoped to .calc so it cannot leak into study pages. */
+.calc .seg{display:flex;gap:4px;margin:20px 22px 0;padding:4px;background:var(--tint);border-radius:8px}
+.calc .seg button{flex:1;padding:9px 10px;border:0;border-radius:6px;background:transparent;color:var(--mute);font:inherit;
+  font-size:var(--fs-small);font-weight:600;cursor:pointer;transition:background .12s,color .12s}
+.calc .seg button:hover{color:var(--ink);background:rgba(255,255,255,.55)}
+.calc .seg button[aria-selected=true]{background:var(--paper);color:var(--green-dark);box-shadow:0 1px 2px rgba(0,0,0,.14),0 0 0 1px rgba(0,0,0,.04)}
+.calc .seg button:focus-visible{outline:2px solid var(--green);outline-offset:1px}
+.calc .mode{display:none;padding:20px 22px 24px}
+.calc .mode.on{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+.calc .mode.wide.on{display:block}
+@media (max-width:820px){.calc .mode.on{grid-template-columns:1fr}}
+.calc .hint{color:var(--faint);font-size:var(--fs-tiny);font-weight:400}
+.calc .form label,.calc .field{display:flex;flex-direction:column;font-size:var(--fs-small);color:var(--mute);font-weight:600;margin-bottom:12px}
+.calc .field{width:300px;max-width:100%;margin-bottom:16px}
+.calc .fields{display:flex;flex-wrap:wrap;gap:0 18px}
+.calc .form .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}
+.calc .form h3{margin:26px 0 10px;font-size:var(--fs-small);color:#222}
+/* inputs: soft corners, a quiet border, a green ring on focus; number boxes lose their spinners */
+.calc input[type=number],.calc input.dec,.calc select{margin-top:5px;padding:8px 11px;border:1px solid #d6d9d1;border-radius:6px;
+  background:var(--paper);font:inherit;font-size:var(--fs-base);color:var(--ink);transition:border-color .12s,box-shadow .12s;
+  width:100%;box-sizing:border-box}
+.calc select{appearance:none;-webkit-appearance:none;padding-right:32px;cursor:pointer;
+  background:var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23666' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 12px center}
+.calc input[type=number]:hover,.calc input.dec:hover,.calc select:hover{border-color:#b9bdb2}
+.calc input[type=number]:focus,.calc input.dec:focus,.calc select:focus{outline:0;border-color:var(--green);box-shadow:0 0 0 3px rgba(145,198,1,.25)}
+/* the result panel */
+.calc .out{background:var(--tint);border-radius:8px;padding:20px 22px;align-self:start}
+.calc .out .big{font-family:var(--title);font-size:34px;line-height:1.05;color:var(--green-dark)}
+.calc .out .mid{font-family:var(--title);font-size:24px;line-height:1.1;color:var(--green-dark);margin-top:14px}
+.calc .out .sub{color:var(--mute);font-size:var(--fs-small);margin-top:4px}
+.calc .out ul{margin:10px 0 0;padding-left:18px;font-size:var(--fs-small)}
+.calc .out .warn{color:#8a4b00;font-size:var(--fs-small);margin-top:10px}
+.calc .out .sub.typical{margin-top:12px}
+/* a box whose value cannot be used: red edge, and a short message under it */
+.calc input[aria-invalid=true]{border-color:var(--red)}
+.calc input[aria-invalid=true]:focus{border-color:var(--red);box-shadow:0 0 0 3px rgba(205,55,25,.2)}
+.calc .err{color:var(--red);font-size:var(--fs-tiny);font-weight:400;margin-top:5px}
+/* the working under a result: a small plain table inside the tinted panel */
+.calc .work{margin-top:16px}
+.calc .work caption{caption-side:top;text-align:left;font-weight:600;font-size:var(--fs-tiny);color:var(--mute);padding-bottom:3px}
+.calc .work th,.calc .work td,.calc .work td.l{position:static;background:none!important;box-shadow:none!important;border:0;
+  border-bottom:1px solid #dcdfd6;padding:4px 6px;color:#2c2c2c;font-size:var(--fs-tiny);font-weight:400;letter-spacing:0}
+.calc .work thead th{color:var(--mute);font-weight:600}
+.calc .work th.l,.calc .work td.l{padding-left:0}
+.calc .work td:last-child,.calc .work th:last-child{padding-right:0}
+.calc .work tr.tot td{font-weight:600;border-bottom:0;white-space:normal}
+.calc .prog{height:8px;background:#dadfd2;border-radius:4px;margin:12px 0 4px;position:relative;overflow:hidden}
+.calc .prog i{position:absolute;top:0;bottom:0;background:var(--green);border-radius:4px}
+.calc .prog b{position:absolute;top:0;bottom:0;width:2px;background:var(--green-dark)}
+/* the planner: one row of boxes per season; equal match columns, headers on the box edge, no row hover */
+.calc .plan{table-layout:fixed;min-width:880px}
+.calc .plan td{padding-top:4px;padding-bottom:4px;text-align:left}
+.calc .plan thead th.m,.calc .plan .res{text-align:left}
+.calc .plan tbody tr:hover td{box-shadow:none}
+.calc .plan tbody tr:hover td.l{background:var(--paper);box-shadow:1px 0 0 var(--line)}
+.calc .plan tbody tr:nth-child(even):hover td.l{background:#fafbf7}
+.calc .plan input.cell{margin:0;padding:5px 8px;text-align:left;font-size:var(--fs-small);-moz-appearance:textfield}
+.calc input[type=number]::-webkit-inner-spin-button,.calc input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.calc input[type=number]{-moz-appearance:textfield}
+.calc .plan input.cell::placeholder{color:#b9bdb2}
+.calc .plan .pop{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:10px;background:var(--tint-on);color:var(--green-dark);
+  font-size:var(--fs-tiny);font-weight:700}
+.calc .plan .act{white-space:nowrap;text-align:right}
+.calc .plan .act button{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border:0;background:none;
+  color:var(--faint);font-size:18px;line-height:1;cursor:pointer;border-radius:6px;vertical-align:middle}
+.calc .plan .dup:hover{color:var(--green-dark);background:var(--tint)}
+.calc .plan .del:hover{color:var(--red);background:#f6e9e6}
+.calc .add{margin-top:14px;padding:8px 14px;border:1px dashed #b9bdb2;border-radius:6px;background:var(--paper);color:var(--green-dark);
+  font:inherit;font-size:var(--fs-small);font-weight:600;cursor:pointer}
+.calc .add:hover{border-color:var(--green);background:#f7faef}

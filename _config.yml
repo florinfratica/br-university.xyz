@@ -6,3 +6,4 @@ exclude:
   - NOTES.md
   - FEEDBACK.md
   - _config.yml
+  - drafts

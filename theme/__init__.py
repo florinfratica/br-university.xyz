@@ -11,10 +11,11 @@ A study's own build script does the analysis and calls these to render:
              + T.card("Everything by position", T.table(head=[...], body=trs) + T.note("...")),
     ))
 
-Everything returns a plain HTML string, so pieces compose with +. The stylesheet lives beside this file as
-style.css and is inlined into the page at build time, which keeps a published page to a single request.
+Everything returns a plain HTML string, so pieces compose with +. The stylesheet and the script are shared
+files, /assets/site.css and /assets/site.js, so the look and the menu change without a rebuild.
 """
 import html
+import math
 import os
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -38,60 +39,37 @@ INTRO = ('Answers for Blackout Rugby managers, built from data instead of forum 
 FOOTER = ""
 
 
-TIDY_URL = """
-// /index.html and / serve the same page; keep the tidy one in the address bar.
-(function(){try{var p=location.pathname;if(p.slice(-11)==='/index.html'){history.replaceState(null,'',p.slice(0,-10)+location.search+location.hash);}}catch(e){}})();
-"""
+# The menu, the tooltips and the styles live in /assets/site.js and /assets/site.css, which every page links: changing the
+# menu or the look is an edit to those files, with no rebuild.
 
-TIP_JS = """
-(function(){
-  var tip=document.getElementById('tip'),cur=null;
-  function show(q){
-    cur=q; tip.textContent=q.getAttribute('data-tip'); tip.classList.add('on');
-    var r=q.getBoundingClientRect(),b=tip.getBoundingClientRect();
-    var x=Math.max(8,Math.min(r.left+r.width/2-b.width/2,window.innerWidth-b.width-8));
-    var y=r.top-b.height-8; if(y<8){y=r.bottom+8;}
-    tip.style.left=x+'px'; tip.style.top=y+'px';
-  }
-  function hide(){cur=null; tip.classList.remove('on');}
-  document.addEventListener('mouseover',function(e){var q=e.target.closest&&e.target.closest('.q'); if(q&&q!==cur){show(q);} });
-  document.addEventListener('mouseout',function(e){var q=e.target.closest&&e.target.closest('.q'); if(q){hide();} });
-  document.addEventListener('focusin',function(e){var q=e.target.closest&&e.target.closest('.q'); if(q){show(q);} });
-  document.addEventListener('focusout',hide);
-  document.addEventListener('keydown',function(e){if(e.key==='Escape'){hide();}});
-  window.addEventListener('scroll',hide,true);
-  window.addEventListener('resize',hide);
-})();
-"""
+
+def site_nav(current=None):
+    """Kept for the build scripts that still pass nav=site_nav(...). The menu is drawn by /assets/site.js, which reads
+    the current page from the address."""
+    return ()
 
 
 def esc(s):
     return html.escape(str(s), quote=False)
 
 
-def css():
-    return open(os.path.join(HERE, "style.css")).read()
-
-
 # ---------------------------------------------------------------- page furniture
 def page(body, title=TITLE, nav=(), brand=BRAND, intro=INTRO, footer=FOOTER, description=None, home="/", path="/"):
     """A complete document: masthead, nav, the body you pass, footer."""
-    navhtml = "".join(f'<a class="on" href="{esc(href)}">{esc(label)}</a>' if on else f'<a href="{esc(href)}">{esc(label)}</a>'
-                      for label, href, on in nav)
     meta = f'<meta name="description" content="{html.escape(description, quote=True)}">' if description else ""
     meta += f'<link rel="canonical" href="{SITE_URL}{path}">"'.rstrip('"')
     return f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{esc(title)}</title>{meta}{ICONS}<style>{css()}</style></head><body>
+<title>{esc(title)}</title>{meta}{ICONS}<link rel="stylesheet" href="/assets/site.css"></head><body>
 <header><div class="in">
 <div class="brand"><a href="{esc(home)}">{esc(brand[0])} <em>{esc(brand[1])}</em></a></div>
 <p>{intro}</p>
 </div></header>
-<nav><div class="in">{navhtml}</div></nav>
+<nav aria-label="Site"><div class="in"></div></nav>
 <main>
 {body}
 </main>{f"""
 <footer>{footer}</footer>""" if footer else ""}
-<div id="tip" role="tooltip"></div><script>{TIDY_URL}{TIP_JS}</script>
+<div id="tip" role="tooltip"></div><script src="/assets/site.js"></script>
 </body></html>"""
 
 
@@ -231,6 +209,101 @@ def label(text, sticky=True):
 
 def row(cells, cls=""):
     return f'<tr class="{cls}">{"".join(cells)}</tr>' if cls else f'<tr>{"".join(cells)}</tr>'
+
+
+# ---------------------------------------------------------------- charts
+def nice_ticks(lo, hi, want=5):
+    """A short list of round tick values covering lo..hi."""
+    span = (hi - lo) or 1
+    raw = span / want
+    mag = 10 ** math.floor(math.log10(raw))
+    step = min((m * mag for m in (1, 2, 2.5, 5, 10)), key=lambda s: abs(s - raw))
+    t0 = math.floor(lo / step) * step
+    out, v = [], t0
+    while v <= hi + step * 0.001:
+        if v >= lo - step * 0.001:
+            out.append(round(v, 10))
+        v += step
+    return out
+
+
+def scatter(points, xlabel, ylabel, title="", sub="", xmax=None, ymax=None, xfmt="{:g}", yfmt="{:g}",
+            median=None, width=460, height=330):
+    """One scatter panel as inline SVG, sized by its viewBox so it scales with the column.
+
+    points: dicts with x, y, and optionally cls ("lo" or "hi" to mark an extreme), tag (a short label
+    drawn beside the point) and tip (hover text). Everything else is drawn recessive: a light grid,
+    thin axes, and the marks themselves.
+    """
+    L, R, T, B = 52, 14, 12, 36
+    xs = [p["x"] for p in points] or [0]
+    ys = [p["y"] for p in points] or [0]
+    x1 = xmax if xmax is not None else max(xs) * 1.06
+    y1 = ymax if ymax is not None else max(ys) * 1.06
+    x1 = x1 or 1
+    y1 = y1 or 1
+    px = lambda v: L + (v / x1) * (width - L - R)
+    py = lambda v: height - B - (v / y1) * (height - T - B)
+    xt, yt = nice_ticks(0, x1), nice_ticks(0, y1)
+    fx = xfmt if callable(xfmt) else xfmt.format
+    fy = yfmt if callable(yfmt) else yfmt.format
+    g = "".join(f'<line class="grid" x1="{L}" x2="{width - R}" y1="{py(t):.1f}" y2="{py(t):.1f}"/>' for t in yt)
+    g += "".join(f'<line class="grid" x1="{px(t):.1f}" x2="{px(t):.1f}" y1="{T}" y2="{height - B}"/>' for t in xt)
+    ax = (f'<line class="axis" x1="{L}" x2="{width - R}" y1="{height - B}" y2="{height - B}"/>'
+          f'<line class="axis" x1="{L}" x2="{L}" y1="{T}" y2="{height - B}"/>')
+    lab = "".join(f'<text class="tick" x="{px(t):.1f}" y="{height - B + 14}" text-anchor="middle">{esc(fx(t))}</text>' for t in xt)
+    lab += "".join(f'<text class="tick" x="{L - 7}" y="{py(t) + 3.5:.1f}" text-anchor="end">{esc(fy(t))}</text>' for t in yt)
+    lab += (f'<text class="axlab" x="{(L + width - R) / 2:.0f}" y="{height - 4}" text-anchor="middle">{esc(xlabel)}</text>'
+            f'<text class="axlab" transform="rotate(-90 12 {(T + height - B) / 2:.0f})" x="12" y="{(T + height - B) / 2:.0f}" text-anchor="middle">{esc(ylabel)}</text>')
+    med = ""
+    if median is not None:
+        med = (f'<line class="med" x1="{px(median):.1f}" x2="{px(median):.1f}" y1="{T}" y2="{height - B}"/>'
+               f'<text class="medlab" x="{px(median) + 4:.1f}" y="{T + 10}">median {esc(fx(round(median, 2)))}</text>')
+    dots, marked = "", []
+    for p in sorted(points, key=lambda p: bool(p.get("cls"))):
+        cx, cy = px(min(p["x"], x1)), py(min(p["y"], y1))
+        cls = "dot " + p.get("cls", "")
+        tip = f' class="q {cls}" data-tip="{html.escape(str(p["tip"]), quote=True)}" tabindex="0"' if p.get("tip") else f' class="{cls}"'
+        dots += f'<circle{tip} cx="{cx:.1f}" cy="{cy:.1f}" r="{5 if p.get("cls") else 3.4}"/>'
+        if p.get("tag"):
+            marked.append(dict(cx=cx, cy=cy, left=p["x"] > x1 * 0.5, text=p["tag"], cls=p.get("cls", "")))
+    # each extreme group gets one label column just outside its own cluster, with the labels pushed apart
+    # vertically so two players at the same rate do not print on top of each other and a leader line back to
+    # the point it belongs to
+    tags = ""
+    groups = {}
+    for m in marked:
+        groups.setdefault(m["cls"] or "_", []).append(m)
+    for i, (cls, group) in enumerate(sorted(groups.items(), key=lambda kv: sum(m["cx"] for m in kv[1]) / len(kv[1]))):
+        group.sort(key=lambda m: m["cy"])
+        gap, prev = 13.0, None
+        for m in group:
+            m["ly"] = m["cy"] if prev is None else max(m["cy"], prev + gap)
+            prev = m["ly"]
+        overflow = group[-1]["ly"] - (height - B)
+        if overflow > 0:
+            for m in group:
+                m["ly"] -= overflow
+        outward_left = i == 0 and len(groups) > 1
+        left = min(m["cx"] for m in group) - 11
+        right = max(m["cx"] for m in group) + 11
+        lx = (left if left >= L + 8 else right) if outward_left else (right if right <= width - R - 8 else left)
+        lx = max(L + 8, min(lx, width - R - 8))
+        end_anchor = lx < sum(m["cx"] for m in group) / len(group)
+        for m in group:
+            if abs(m["ly"] - m["cy"]) > 3 or abs(lx - m["cx"]) > 14:
+                tags += (f'<line class="lead" x1="{m["cx"] + (-6 if end_anchor else 6):.1f}" y1="{m["cy"]:.1f}" '
+                         f'x2="{lx + (3 if end_anchor else -3):.1f}" y2="{m["ly"]:.1f}"/>')
+            tags += (f'<text class="tag {m["cls"]}" x="{lx:.1f}" y="{m["ly"] + 4:.1f}" '
+                     f'text-anchor="{"end" if end_anchor else "start"}">{esc(m["text"])}</text>')
+    head = f'<div class="charthead"><b>{esc(title)}</b>{f"<span>{esc(sub)}</span>" if sub else ""}</div>' if title else ""
+    return (f'<figure class="chart">{head}<svg viewBox="0 0 {width} {height}" role="img" aria-label="{html.escape(f"{title}: {ylabel} against {xlabel}", quote=True)}">'
+            f'{g}{med}{ax}{lab}{dots}{tags}</svg></figure>')
+
+
+def charts(panels):
+    """A responsive row of scatter panels."""
+    return '<div class="charts">' + "".join(panels) + "</div>"
 
 
 # ---------------------------------------------------------------- output

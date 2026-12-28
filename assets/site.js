@@ -7,7 +7,7 @@
 var MENU = [
   ['Studies', [
     ['Match engine', [
-      ['Discipline', '/', 'What each level costs in penalties and wins in turnovers']
+      ['Discipline', '/studies/discipline.html', 'What each level costs in penalties and wins in turnovers']
     ]],
     ['Players', [
       ['Experience', '/studies/experience.html', 'What each match is worth, how many matches a pop costs and where a player starts']
@@ -55,6 +55,7 @@ var MENU = [
   var nav = document.querySelector('nav .in');
   if (!nav) { return; }
   var here = location.pathname.replace(/index\.html$/, '') || '/';
+  if (here === '/') { here = '/studies/discipline.html'; }   // the landing page shows the discipline study
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   var chev = '<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3"/></svg>';
   function pages(entries) {           // flatten groups: [{title, href, desc, group}]

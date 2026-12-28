@@ -7,7 +7,7 @@
 var MENU = [
   ['Studies', [
     ['Match engine', [
-      ['Discipline', '/studies/discipline.html', 'What each level costs in penalties and wins in turnovers']
+      ['Discipline', '/', 'What each level costs in penalties and wins in turnovers']
     ]],
     ['Players', [
       ['Experience', '/studies/experience.html', 'What each match is worth, how many matches a pop costs and where a player starts']

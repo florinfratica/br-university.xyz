@@ -10,7 +10,7 @@ pulled from the game's public API, and publishes the tables behind the answer.
 
 | | Question | Data |
 |---|---|---|
-| [Discipline](https://br-university.xyz/studies/discipline.html) | What does the discipline skill cost you in penalties, and what does it win you in turnovers? | 135,150 player performances across 5,697 season 61 league matches |
+| [Discipline](https://br-university.xyz) | What does the discipline skill cost you in penalties, and what does it win you in turnovers? | 135,150 player performances across 5,697 season 61 league matches |
 | [Experience](https://br-university.xyz/studies/experience.html) | How much experience does each kind of match give, how many matches does each level cost, and where does a player start? | 67,796 players at all 1,554 human-managed clubs, season 62 |
 
 ## Calculators
